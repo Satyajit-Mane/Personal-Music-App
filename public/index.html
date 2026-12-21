@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music</title>
+  <link rel="icon" type="image/png" href="/icon.png?v=2" />
+  <link rel="apple-touch-icon" href="/icon.png?v=2" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-row" onclick="App.navigate('home')">
+          <div class="apple-music-badge">
+            <img src="/icon.png?v=2" alt="Music" />
+          </div>
+          <span class="brand-title">Music</span>
+        </div>
+
+        <div class="sidebar-search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="globalSearchInput"
+            placeholder="Search"
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" class="clear-search-btn hidden" title="Clear search">&times;</button>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group">
+          <div class="nav-group-label">Discover</div>
+          <button class="nav-item active" data-route="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+            <span>Home</span>
+          </button>
+          <button class="nav-item" data-route="browse">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3z"/><path d="M19 3v3M20.5 4.5h-3"/></svg>
+            <span>New</span>
+          </button>
+          <button class="nav-item" data-route="radio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="2.2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>
+            <span>Radio</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Library</div>
+          <button class="nav-item" data-route="library-recent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span>Recently Added</span>
+          </button>
+          <button class="nav-item" data-route="library-artists">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
+            <span>Artists</span>
+          </button>
+          <button class="nav-item" data-route="library-albums">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Albums</span>
+          </button>
+          <button class="nav-item" data-route="library-songs">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span>Songs</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-header">
+            <span class="nav-group-label">Playlists</span>
+            <button class="icon-btn-xs" id="newPlaylistSidebarBtn" title="New Playlist">+</button>
+          </div>
+          <button class="nav-item" data-route="playlists">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+            <span>All Playlists</span>
+          </button>
+          <button class="nav-item" data-route="favorites">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Favorite Songs</span>
+          </button>
+          <div id="sidebarUserPlaylists"></div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item theme-switch-row" id="themeToggleBtn" title="Switch Theme" aria-label="Switch Theme" role="switch" aria-checked="false">
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
+          <svg id="themeIconMoon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="themeLabel">Light Mode</span>
+          <span class="theme-pill-switch" aria-hidden="true"><span class="theme-pill-thumb"></span></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-column">
+      <!-- Apple Music Top Transport Bar -->
+      <header class="transport-bar">
+        <div class="transport-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" title="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="nav-history-btns">
+            <button class="icon-btn" id="navBackBtn" title="Back" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="icon-btn" id="navForwardBtn" title="Forward" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+          <div class="playback-controls">
+            <button class="icon-btn" id="shuffleBtn" title="Shuffle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="16" height="16"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            </button>
+            <button class="icon-btn" id="prevBtn" title="Previous">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button class="play-pause-btn" id="playPauseBtn" title="Play / Pause (Space)">
+              <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="pauseIcon" class="hidden" viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+            </button>
+            <button class="icon-btn" id="nextBtn" title="Next">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
+            <button class="icon-btn" id="repeatBtn" title="Repeat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="16" height="16"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              <span class="repeat-one-badge hidden" id="repeatOneBadge">1</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Center Apple Music LCD Now Playing Display -->
+        <div class="lcd-display" id="lcdDisplay">
+          <div class="lcd-art-wrap" id="lcdArtBtn" title="Open Full-Screen Now Playing">
+            <img id="lcdArtwork" src="" alt="" class="hidden" />
+            <div class="lcd-art-placeholder" id="lcdPlaceholder">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+            </div>
+          </div>
+          <div class="lcd-meta">
+            <div class="lcd-title-row">
+              <span id="lcdTitle" class="lcd-title">Not Playing</span>
+              <span id="lcdQualityBadge" class="quality-badge hidden">HD Audio</span>
+            </div>
+            <div id="lcdSubtitle" class="lcd-subtitle">Choose a song to play</div>
+            <div class="lcd-progress-row">
+              <span id="timeElapsed" class="time-label">0:00</span>
+              <input type="range" id="progressSlider" class="progress-slider" min="0" max="100" value="0" step="0.1" />
+              <span id="timeRemaining" class="time-label">-0:00</span>
+            </div>
+          </div>
+          <button class="icon-btn-xs lcd-fav-btn" id="lcdFavBtn" title="Favorite">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="transport-right">
+          <div class="volume-control">
+            <button class="icon-btn" id="muteBtn" title="Mute / Unmute" aria-label="Mute or Unmute">
+              <svg id="volHighIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="16" height="16"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <svg id="volMuteIcon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="16" height="16"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+            <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="80" aria-label="Volume" />
+          </div>
+          <div class="eq-wrap">
+            <button class="icon-btn" id="eqToggleBtn" title="Equalizer" aria-label="Equalizer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="17" height="17"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            </button>
+            <div class="eq-popover hidden" id="eqPopover"></div>
+          </div>
+          <button class="icon-btn" id="lyricsToggleBtn" title="Lyrics" aria-label="Lyrics">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="17" height="17"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>
+          </button>
+          <button class="icon-btn" id="queueToggleBtn" title="Playing Next">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="17" height="17"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><polygon points="3 6 6 8 3 10 3 6" fill="currentColor"/></svg>
+          </button>
+          <button class="icon-btn" id="fullscreenBtn" title="Full Screen Player">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="16" height="16"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
+          <button class="icon-btn" id="miniPlayerToggleBtn" title="Mini Player">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="16" height="16"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="11" y="11" width="8" height="7" rx="1" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable View + Right Drawer Wrapper -->
+      <div class="workspace-body">
+        <main class="main-content" id="mainContent">
+          <!-- Dynamic screens rendered here -->
+        </main>
+
+        <!-- Right Drawer (Lyrics / Queue) -->
+        <aside class="right-drawer hidden" id="rightDrawer">
+          <div class="drawer-header">
+            <div class="drawer-tabs">
+              <button class="drawer-tab active" id="tabQueueBtn">Playing Next</button>
+              <button class="drawer-tab" id="tabLyricsBtn">Lyrics</button>
+            </div>
+            <button class="icon-btn-xs" id="closeDrawerBtn" title="Close">&times;</button>
+          </div>
+          <div class="drawer-body" id="drawerBody"></div>
+        </aside>
+      </div>
+
+      <!-- iOS Mobile Dock (Floating Now Playing Pill + Bottom Tab Bar) -->
+      <div class="ios-bottom-dock" id="iosBottomDock">
+        <div class="ios-mini-pill" id="iosMiniPill">
+          <img id="iosMiniArtwork" src="" alt="" class="hidden" />
+          <div class="ios-mini-placeholder" id="iosMiniPlaceholder">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+          </div>
+          <div class="ios-mini-meta">
+            <div id="iosMiniTitle" class="ios-mini-title">Not Playing</div>
+            <div id="iosMiniArtist" class="ios-mini-artist">Choose a song</div>
+          </div>
+          <button class="ios-mini-btn" id="iosMiniPlayBtn" aria-label="Play or Pause">
+            <svg id="iosMiniPlayIcon" viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="iosMiniPauseIcon" class="hidden" viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+          </button>
+          <button class="ios-mini-btn" id="iosMiniNextBtn" aria-label="Next">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          </button>
+          <div class="ios-mini-progress" id="iosMiniProgress"></div>
+        </div>
+
+        <nav class="ios-tab-bar" aria-label="Primary Navigation">
+          <button class="ios-tab active" data-ios-route="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+            <span>Home</span>
+          </button>
+          <button class="ios-tab" data-ios-route="browse">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3z"/></svg>
+            <span>New</span>
+          </button>
+          <button class="ios-tab" data-ios-route="radio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="2.2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>
+            <span>Radio</span>
+          </button>
+          <button class="ios-tab" data-ios-route="library-hub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Library</span>
+          </button>
+          <button class="ios-tab" data-ios-route="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Search</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Apple Music Now Playing Overlay -->
+  <div class="fullscreen-player hidden" id="fullscreenPlayer">
+    <div class="fs-ambient-bg" id="fsAmbientBg"></div>
+    <div class="fs-topbar">
+      <div class="fs-source-pill">
+        <span class="dot-live"></span> Now Playing
+      </div>
+      <div class="fs-actions">
+        <button class="icon-btn" id="fsCloseBtn" title="Exit Full Screen (Esc)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="20" height="20"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="fs-content">
+      <div class="fs-left">
+        <div class="fs-art-container" id="fsArtContainer">
+          <img id="fsArtwork" src="" alt="" class="hidden" />
+          <div class="fs-art-placeholder" id="fsArtPlaceholder">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="84" height="84"><path d="M18.5 3.2a1.2 1.2 0 0 0-1.1-.1l-8.8 2A1.4 1.4 0 0 0 7.5 6.5v9.8a3.2 3.2 0 1 0 2 3V9.9l7.5-1.7v6.1a3.2 3.2 0 1 0 2 3V4.3a1.2 1.2 0 0 0-.5-1.1z"/></svg>
+          </div>
+          <div id="ytPlayerMount" class="yt-player-frame hidden"></div>
+        </div>
+        <div class="fs-track-info">
+          <div>
+            <h2 id="fsTitle">Not Playing</h2>
+            <p id="fsArtist">Choose a song to start listening</p>
+          </div>
+          <button class="icon-btn" id="fsFavBtn" title="Favorite">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
+        </div>
+        <div class="fs-scrubber">
+          <input type="range" id="fsProgressSlider" class="progress-slider" min="0" max="100" value="0" step="0.1" />
+          <div class="fs-times">
+            <span id="fsTimeElapsed">0:00</span>
+            <span class="quality-badge">Lossless</span>
+            <span id="fsTimeRemaining">-0:00</span>
+          </div>
+        </div>
+        <div class="fs-controls">
+          <button class="icon-btn" id="fsShuffleBtn" title="Shuffle" aria-label="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg></button>
+          <button class="icon-btn" id="fsPrevBtn" title="Previous" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+          <button class="fs-play-btn" id="fsPlayPauseBtn" title="Play / Pause" aria-label="Play / Pause">
+            <svg id="fsPlayIcon" viewBox="0 0 24 24" fill="currentColor" width="32" height="32"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="fsPauseIcon" class="hidden" viewBox="0 0 24 24" fill="currentColor" width="32" height="32"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+          </button>
+          <button class="icon-btn" id="fsNextBtn" title="Next" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+          <button class="icon-btn" id="fsRepeatBtn" title="Repeat" aria-label="Repeat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+        </div>
+      </div>
+      <div class="fs-right">
+        <div class="fs-right-tabs">
+          <button class="fs-tab active" id="fsLyricsTab">Lyrics</button>
+          <button class="fs-tab" id="fsQueueTab">Playing Next</button>
+        </div>
+        <div class="fs-right-body" id="fsRightBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Mini Player -->
+  <div class="mini-player hidden" id="miniPlayer">
+    <img id="miniArtwork" src="" alt="" class="hidden" />
+    <div class="mini-art-placeholder" id="miniArtPlaceholder">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+    </div>
+    <div class="mini-info">
+      <div id="miniTitle" class="mini-title">Not Playing</div>
+      <div id="miniArtist" class="mini-artist">—</div>
+    </div>
+    <div class="mini-controls">
+      <button class="icon-btn-xs" id="miniPrevBtn"><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+      <button class="icon-btn-xs" id="miniPlayBtn" aria-label="Play or Pause">
+        <svg id="miniPlayIcon" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="miniPauseIcon" class="hidden" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+      </button>
+      <button class="icon-btn-xs" id="miniNextBtn"><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+      <button class="icon-btn-xs" id="miniCloseBtn" title="Restore">&times;</button>
+    </div>
+  </div>
+
+  <!-- Hidden YouTube IFrame container when not in video mode -->
+  <div id="ytHiddenHost" class="yt-hidden-host"></div>
+
+  <!-- Modal & Toast -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/catalog.js"></script>
+  <script src="/js/player.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
