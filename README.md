@@ -4,7 +4,6 @@
 
 Designed to deliver an immersive music-listening experience, the application combines synchronized lyrics, album-inspired visual themes, and accessible interface design in a clean, responsive music player.
 
-[![Live Demo](https://img.shields.io/badge/demo-live-0284c7?style=flat-square)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-gray?style=flat-square)](LICENSE)
 
 ---
